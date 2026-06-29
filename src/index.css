@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-emerald-deep: #0F766E;
+  --color-sand-warm: #E8DCCB;
+  --color-gold-soft: #D4A373;
+  --color-bg-luxury: #FAF7F2;
+  --color-text-luxury: #171717;
+  --color-border-subtle: rgba(15, 118, 110, 0.08);
+  --color-glass-bg: rgba(250, 247, 242, 0.7);
+  --color-scroll-track: #FAF7F2;
+}
+
+.dark {
+  --color-bg-luxury: #0D0F0E;
+  --color-text-luxury: #F5F3EF;
+  --color-sand-warm: #1A1F1D;
+  --color-gold-soft: #E5BA8F;
+  --color-border-subtle: rgba(245, 243, 239, 0.08);
+  --color-emerald-deep: #14B8A6;
+  --color-glass-bg: rgba(13, 15, 14, 0.7);
+  --color-scroll-track: #0D0F0E;
+}
+
+@theme {
+  --color-emerald-deep: var(--color-emerald-deep);
+  --color-sand-warm: var(--color-sand-warm);
+  --color-gold-soft: var(--color-gold-soft);
+  --color-bg-luxury: var(--color-bg-luxury);
+  --color-text-luxury: var(--color-text-luxury);
+  --color-border-subtle: var(--color-border-subtle);
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-luxury);
+    color: var(--color-text-luxury);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+}
+
+/* Custom styles for luxury effects */
+.glass-panel {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.emerald-glow {
+  box-shadow: 0 20px 40px -15px rgba(15, 118, 110, 0.15);
+}
+
+.gold-glow {
+  box-shadow: 0 20px 40px -15px rgba(212, 163, 115, 0.2);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-scroll-track);
+  transition: background-color 0.5s ease;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-emerald-deep);
+  border-radius: 3px;
+  transition: background-color 0.5s ease;
+}
+

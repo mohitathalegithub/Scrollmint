@@ -1,0 +1,6 @@
+{
+  "name": "Scrollmint",
+  "description": "Premium Social Media Marketing Agency website - Turn Scrolls Into Revenue.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

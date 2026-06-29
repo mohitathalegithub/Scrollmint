@@ -1,20 +1,22 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Scrollmint
 
-# Run and deploy your AI Studio app
+Scrollmint is a polished, premium landing experience for a modern digital agency. It combines a high-end marketing site with an AI-powered chatbot experience, built with React, Vite, TypeScript, Express, and Tailwind CSS.
 
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/00a5232e-ad7d-4af5-b914-e5ded0d2a4d3
+## Features
+- Premium agency-style landing page
+- Interactive hero, services, portfolio, and contact sections
+- AI chatbot integration with Gemini
+- Responsive design and smooth animations
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
-
+Prerequisites: Node.js
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+   npm install
+2. Create a .env.local file and set your Gemini API key:
+   GEMINI_API_KEY=your_api_key_here
+3. Start the app:
+   npm run dev
+
+The app will be available at http://localhost:3000

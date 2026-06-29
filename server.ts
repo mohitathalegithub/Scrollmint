@@ -14,6 +14,29 @@ const PORT = 3000;
 // Middleware for parsing JSON requests
 app.use(express.json());
 
+function buildFallbackReply(messages: Array<{ role: string; content: string }>) {
+  const lastUserMessage = messages
+    .filter((msg) => msg.role === "user")
+    .map((msg) => msg.content)
+    .pop() || "";
+
+  const lower = lastUserMessage.toLowerCase();
+
+  if (lower.includes("price") || lower.includes("pricing") || lower.includes("package")) {
+    return "Our social media marketing services are tailored to growth-focused brands. We offer strategy, content creation, paid media, and performance reporting with flexible packages designed around your goals.";
+  }
+
+  if (lower.includes("portfolio") || lower.includes("work") || lower.includes("case")) {
+    return "We create high-converting campaigns for brands that want stronger visibility and measurable growth. You can explore our featured work directly on this site to see how we turn attention into results.";
+  }
+
+  if (lower.includes("roi") || lower.includes("growth") || lower.includes("results")) {
+    return "Our approach combines premium creative, data-led strategy, and paid amplification to increase reach, engagement, and conversion. We focus on outcomes that are both visible and measurable.";
+  }
+
+  return "Thanks for reaching out. I’m currently running in fallback mode because the Gemini API key is not configured, but I can still help with general guidance about Scrollmint’s social media marketing services, pricing, portfolio, and growth strategy.";
+}
+
 // API route for Gemini Chatbot
 app.post("/api/chat", async (req, res) => {
   try {
@@ -23,11 +46,9 @@ app.post("/api/chat", async (req, res) => {
       return res.status(400).json({ error: "Invalid messages array." });
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
     if (!apiKey || apiKey === "MY_GEMINI_API_KEY") {
-      return res.status(500).json({
-        error: "Gemini API key is not configured. Please add GEMINI_API_KEY to your secrets."
-      });
+      return res.json({ content: buildFallbackReply(messages) });
     }
 
     const ai = new GoogleGenAI({
@@ -50,7 +71,7 @@ app.post("/api/chat", async (req, res) => {
     });
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: formattedContents,
       config: {
         systemInstruction: `You are Minty, the elite, highly-refined AI Brand Consultant & Guide for Scrollmint, a premier digital agency that transforms scrolls into revenue.
@@ -74,7 +95,8 @@ Answer the user's questions with elegance. Keep responses under 3 paragraphs to 
     res.json({ content: reply });
   } catch (error: any) {
     console.error("Error in /api/chat:", error);
-    res.status(500).json({ error: error?.message || "An error occurred while generating response." });
+    const fallbackContent = buildFallbackReply(req.body?.messages || []);
+    res.json({ content: fallbackContent });
   }
 });
 
